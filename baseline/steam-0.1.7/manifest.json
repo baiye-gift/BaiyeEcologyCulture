@@ -1,0 +1,33 @@
+{
+  "source": "Steam 3818610049 installed 0.1.7",
+  "dllSha256": "3e5cb85ea64fdc477521ef0ce5330ae8dc6afd4cffb62cb4b716c08a3a727ef1",
+  "itemAssets": {
+    "anim/assets/baiye_culture_item0/baiye_culture_item0.png": "eefc7c5330bc2c2a3ca1469b941b7c9479a4b588a1ce450d10ba76793a75955d",
+    "anim/assets/baiye_culture_item0/baiye_culture_item0_anim.bytes": "bd0f481563c1d18a69589d51a56238c7164fc5c4dee1d6033501147eed22b823",
+    "anim/assets/baiye_culture_item0/baiye_culture_item0_build.bytes": "8ed4bae00dfcd675f3383baf4fb7e9b63fe77db101c9066145b37cc1d4363c60",
+    "anim/assets/baiye_culture_item1/baiye_culture_item1.png": "3f48242237c1b8fc99f64f8e8e7268a02a0af962036e4da9d614141fa3dc291a",
+    "anim/assets/baiye_culture_item1/baiye_culture_item1_anim.bytes": "bd0f481563c1d18a69589d51a56238c7164fc5c4dee1d6033501147eed22b823",
+    "anim/assets/baiye_culture_item1/baiye_culture_item1_build.bytes": "2539f4fa65562ba2c40397430fb777440c6f3de9e7b4c5657e4b587b48ddf2b4",
+    "anim/assets/baiye_culture_item2/baiye_culture_item2.png": "38fa3acfedcd9f11b1931a621ad2914e35a17b5082febb29764f7ad59253245b",
+    "anim/assets/baiye_culture_item2/baiye_culture_item2_anim.bytes": "bd0f481563c1d18a69589d51a56238c7164fc5c4dee1d6033501147eed22b823",
+    "anim/assets/baiye_culture_item2/baiye_culture_item2_build.bytes": "92ef06ce91317211d222531350a5e075110f575463244717f11526f1d6b4c098",
+    "anim/assets/baiye_culture_item3/baiye_culture_item3.png": "9af97a4ce52d20beae055e22cdd9f50349cf52a3dec5b160c5b5b9fc04a9c3fc",
+    "anim/assets/baiye_culture_item3/baiye_culture_item3_anim.bytes": "bd0f481563c1d18a69589d51a56238c7164fc5c4dee1d6033501147eed22b823",
+    "anim/assets/baiye_culture_item3/baiye_culture_item3_build.bytes": "fc89b05f824cbb2812c817c1f1a2bd0b6db9d5d2483aa462e95e3a60ee8acff4",
+    "anim/assets/baiye_culture_item4/baiye_culture_item4.png": "240ff836cfc708f112b35270848d46a30f2b5c82682d13c816ee06617e7ba48d",
+    "anim/assets/baiye_culture_item4/baiye_culture_item4_anim.bytes": "bd0f481563c1d18a69589d51a56238c7164fc5c4dee1d6033501147eed22b823",
+    "anim/assets/baiye_culture_item4/baiye_culture_item4_build.bytes": "3e01b2bfb28f9e7e92a50a69c59f3152d6742cbda84e3e6d1cf21485322a0b18",
+    "anim/assets/baiye_culture_item5/baiye_culture_item5.png": "9acb802637e40cd52678501f101b410a8119a530373c0854d6ba045a30bc2421",
+    "anim/assets/baiye_culture_item5/baiye_culture_item5_anim.bytes": "bd0f481563c1d18a69589d51a56238c7164fc5c4dee1d6033501147eed22b823",
+    "anim/assets/baiye_culture_item5/baiye_culture_item5_build.bytes": "5400a780add24d32b7d4767e9bcae2fb928947558379241e0ac6cf29c9cb5c8f",
+    "anim/assets/baiye_culture_item6/baiye_culture_item6.png": "f37f57ca2d9e3b5f6853ea8375b662a7731efb4236ef0c2cbd4d70b3b609bc52",
+    "anim/assets/baiye_culture_item6/baiye_culture_item6_anim.bytes": "bd0f481563c1d18a69589d51a56238c7164fc5c4dee1d6033501147eed22b823",
+    "anim/assets/baiye_culture_item6/baiye_culture_item6_build.bytes": "26059c7c2ecdc6bce4eb91ae3653b6657a1ac807ec6b8aa3f992650141297bd6",
+    "anim/assets/baiye_culture_item7/baiye_culture_item7.png": "17b0190eb71435d99f4abb453ea7e65df661ee939981920fdbbb6d6fa49d6de5",
+    "anim/assets/baiye_culture_item7/baiye_culture_item7_anim.bytes": "44ff2a6f417a149c1dad00cfabdd1f44542112d7f864009488f568c30aa9c43b",
+    "anim/assets/baiye_culture_item7/baiye_culture_item7_build.bytes": "0ec7ddbcdf82c5e8a16e2bf6c1b240ebb386c560f76e48452643eb831f2199b7",
+    "anim/assets/baiye_culture_item8/baiye_culture_item8.png": "6a12da6bbdfefe599c829d032a0b76ac580cf601ed19d91b4212434c5ed63dbd",
+    "anim/assets/baiye_culture_item8/baiye_culture_item8_anim.bytes": "bd0f481563c1d18a69589d51a56238c7164fc5c4dee1d6033501147eed22b823",
+    "anim/assets/baiye_culture_item8/baiye_culture_item8_build.bytes": "36051b4e195c6d4832d78b1955f1909de32af9db15bb484dceb79b12a3ca2e37"
+  }
+}

@@ -16,8 +16,8 @@ def save(img,path):
     path.parent.mkdir(parents=True,exist_ok=True)
     img.save(path)
 
-def export(name,sprites,animations,kanimal):
-    work=SOURCE/name
+def export(name,sprites,animations,kanimal,source_name=None):
+    work=SOURCE/(source_name or name)
     root=ET.Element('spriter_data',scml_version='1.0',generator='BaiyeEcologyCulture',generator_version='1.0')
     folder=ET.SubElement(root,'folder',id='0')
     ids={}

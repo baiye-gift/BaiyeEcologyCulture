@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <CecilPath Condition="'$(CecilPath)' == ''">$(MSBuildThisFileDirectory)..\..\..\..\.tooling\oni-diagnostics\tools\.store\ilspycmd\9.1.0.7988\ilspycmd\9.1.0.7988\tools\net8.0\any\Mono.Cecil.dll</CecilPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Condition="Exists('$(CecilPath)')" Include="Mono.Cecil" HintPath="$(CecilPath)" />
+    <PackageReference Condition="!Exists('$(CecilPath)')" Include="Mono.Cecil" Version="0.11.6" />
+  </ItemGroup>
+</Project>

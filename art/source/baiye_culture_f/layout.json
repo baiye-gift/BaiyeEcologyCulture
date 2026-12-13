@@ -1,0 +1,87 @@
+{
+  "bodySourceBounds": [
+    60,
+    132,
+    1196,
+    1125
+  ],
+  "bodySize": [
+    396,
+    346
+  ],
+  "worldSize": [
+    3.96,
+    3.46
+  ],
+  "cultureMaskBounds": [
+    231,
+    387,
+    1104,
+    854
+  ],
+  "cultureTargets": {
+    "cells": [
+      13.769366197183098,
+      175.8644366197183
+    ],
+    "water": [
+      13.769366197183098,
+      175.8644366197183
+    ],
+    "products": [
+      33.46478873239437,
+      68.32394366197182
+    ]
+  },
+  "layerPositions": {
+    "wheel": [
+      150.9401408450704,
+      130.7218309859155
+    ],
+    "flows": [
+      [
+        19.172535211267604,
+        243.66549295774647
+      ],
+      [
+        95.51408450704224,
+        176.03873239436618
+      ]
+    ]
+  },
+  "meterScales": {
+    "cells": 1,
+    "products": 1,
+    "water": 2
+  },
+  "algaeMorphology": "short-flat-forked",
+  "matureClumps": 42,
+  "waterUsesRealInventory": true,
+  "interiorOpaque": true,
+  "wheelMount": "horizontal-tray-pump",
+  "wheelApertureBounds": [
+    1040,
+    729,
+    1082,
+    771
+  ],
+  "wheelSourceCenter": [
+    1061,
+    750
+  ],
+  "wheelProjectedSize": [
+    18,
+    18
+  ],
+  "wheelShaftEnds": [
+    [
+      1061,
+      750
+    ],
+    [
+      1124,
+      750
+    ]
+  ],
+  "trayMountHeight": 750
+}

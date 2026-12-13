@@ -10,3 +10,4 @@ dist/
 __pycache__/
 *.pyc
 docs/ai-change-log.md
+docs/superpowers/
