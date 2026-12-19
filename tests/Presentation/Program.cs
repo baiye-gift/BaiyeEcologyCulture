@@ -3,6 +3,26 @@ using Baiye.EcologyCulture.Presentation;
 
 int count=0;
 void Check(bool condition,string message){if(!condition)throw new Exception(message);count++;}
+foreach (float density in new[]{4000f,2000f}) {
+    float carry=0;
+    double input=0,output=0;
+    foreach(int kcal in new[]{1,48,1,3257,4683,10,12800,5200}) {
+        carry+=kcal/density;
+        input+=kcal;
+        float kg=CalorieBatch.ReadyKg(carry,density);
+        Check(kg>=0 && kg<=carry,"overdraw");
+        Check(Math.Abs(kg*density-50*Math.Round(kg*density/50))<.002,"partial calorie batch");
+        carry-=kg;output+=kg*density;
+        Check(carry*density<50.002 && Math.Abs(input-output-carry*density)<.005,"lost remainder");
+    }
+    for(int units=1;units<=2000;units++) {
+        float kg=units*50f/density;
+        Check(CalorieBatch.ReadyKg(kg,density)==kg,"exact batch held");
+        Check(CalorieBatch.ReadyKg(MathF.BitDecrement(kg),density)<kg,"rounded up");
+    }
+    Check(CalorieBatch.ReadyKg(3257f/density,density)==3250f/density,"3257 example");
+    Check(CalorieBatch.ReadyKg(4683f/density,density)==4650f/density,"4683 example");
+}
 var unchanged=SettingsViewModel.Create(false,false,false,true,"绿藻","绿藻","培养中");
 Check(!unchanged.ShowAction,"Unchanged healthy culture must not offer destructive replacement");
 Check(unchanged.SpeciesEnabled,"A running unchanged culture can draft another species");

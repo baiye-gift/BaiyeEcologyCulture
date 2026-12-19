@@ -35,7 +35,7 @@ $taskActual=@(Get-ChildItem -LiteralPath $taskPackage -Recurse -File | ForEach-O
 if(Compare-Object ($taskExpected|Sort-Object) ($taskActual|Sort-Object)){throw 'Package contains missing or unapproved files'}
 if($taskActual.Count -ne 37){throw "Expected 37 package files, got $($taskActual.Count)"}
 $taskVersion=((Get-Content -LiteralPath (Join-Path $taskPackage 'mod_info.yaml')|Where-Object{$_ -match '^version:'}) -replace '^version:\s*','').Trim()
-if($taskVersion -ne '0.1.13'){throw 'Wrong presentation package version'}
+if($taskVersion -ne '0.1.14'){throw 'Wrong presentation package version'}
 $managedForTest=if($GameManaged){$GameManaged}else{'D:\Steam\steamapps\common\OxygenNotIncluded\OxygenNotIncluded_Data\Managed'}
 & $DotNet run --project (Join-Path $taskRoot 'tests/Bootstrap') -c Release "-p:GameManaged=$managedForTest" -- $taskRoot $managedForTest
 if($LASTEXITCODE -ne 0){throw 'Packaged DLL patch validation failed'}
