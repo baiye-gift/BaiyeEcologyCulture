@@ -36,7 +36,7 @@ namespace Baiye.EcologyCulture
             var liquid=Consumer(go,water,ConduitType.Liquid,false,SimHashes.Water.CreateTag(),40,10);
             var atmosphere=go.AddComponent<ElementConsumer>();atmosphere.elementToConsume=SimHashes.CarbonDioxide;
             atmosphere.storage=carbon;atmosphere.storeOnConsume=true;atmosphere.capacityKG=5;
-            atmosphere.consumptionRate=.25f;atmosphere.consumptionRadius=3;atmosphere.sampleCellOffset=new Vector3(0,1,0);
+            atmosphere.consumptionRate=.004f;atmosphere.consumptionRadius=3;atmosphere.sampleCellOffset=new Vector3(0,1,0);
             atmosphere.isRequired=false;atmosphere.showInStatusPanel=false;atmosphere.showDescriptor=false;atmosphere.ignoreActiveChanged=true;
             var outGas=go.AddComponent<ConduitDispenser>();outGas.conduitType=ConduitType.Gas;outGas.elementFilter=new[]{SimHashes.Oxygen};outGas.storage=oxygen;outGas.alwaysDispense=true;
             Deliver(go,nutrient,SimHashes.SlimeMold.CreateTag(),20,5);

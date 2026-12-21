@@ -25,7 +25,11 @@ namespace Baiye.EcologyCulture.Presentation
         private GameObject content,viewport;
         private RectTransform contentRect;
         private LayoutElement size;
-        private LocText current,status,hint;
+        private LocText current,status,hint,photo;
+        private static readonly System.Reflection.FieldInfo AverageOxygen =
+            HarmonyLib.AccessTools.Field(typeof(CultureProcess),"averageOxygen");
+        private double lastOxygen = double.NaN;
+        private bool lastChinese;
         private DropDown policy,species;
         private ButtonView action;
         private readonly List<DropDown> dropdowns=new List<DropDown>();
@@ -74,6 +78,7 @@ namespace Baiye.EcologyCulture.Presentation
             action=Button(content,()=>{
                 if(!target.State.Switching && (target.NeedsChange || target.Inactive))target.ChangeCulture();
             });
+            photo=Label(content,"",-1,13);
         }
         public void Refresh(CultureProcess process)
         {
@@ -81,7 +86,7 @@ namespace Baiye.EcologyCulture.Presentation
             var p=target;bool zh=T("中","en")=="中";
             var model=SettingsViewModel.Create(p.State.Switching,p.Inactive,p.NeedsChange,zh,CultureIds.Species(p.State.Species),CultureIds.Species(p.SelectedSpecies),Stage(p));
             current.SetText(CultureIds.Species(p.State.Species));
-            string summary=model.Status+" · "+T("健康 ","Health ")+p.State.Health.ToString("P0")+" · "+p.State.LiveKg.ToString("0.0")+" kg";
+            string summary=model.Status+" · "+T("健康 ","Health ")+p.State.Health.ToString("P0")+" · "+(p.State.LiveKg>=1 ? p.State.LiveKg.ToString("0.##")+" kg" : (p.State.LiveKg*1000).ToString("0.##")+" g");
             if(BlockField?.GetValue(p) is CultureBlock block && block!=CultureBlock.None)
                 summary+="\n"+p.ProblemDetail();
             status.SetText(summary);
@@ -101,6 +106,13 @@ namespace Baiye.EcologyCulture.Presentation
                 help=T("目标株 · ","Target · ")+CultureIds.Species(p.State.TargetSpecies)+"\n"+model.Hint;
             }
             hint.SetText(help);
+            double oxygen=(double)AverageOxygen.GetValue(p);
+            if(oxygen!=lastOxygen || zh!=lastChinese){
+                lastOxygen=oxygen;
+                lastChinese=zh;
+                photo.SetText(PhotoRecipe.Summary(oxygen,zh));
+                lastLayout=null;
+            }
             string layout=summary+"|"+help+"|"+model.ShowAction;
             if(host.gameObject.activeInHierarchy && (lastLayout!=layout || lastScreenHeight!=Screen.height)){
                 lastLayout=layout;lastScreenHeight=Screen.height;Resize();

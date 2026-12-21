@@ -50,7 +50,7 @@ namespace Baiye.EcologyCulture
     {
         public const double Capacity = 20, SeedKg = .05, BatchKg = 4;
         public const double InoculationKg = 2, InoculationSeconds = 120;
-        public const double CarbonPerKg = .98 * 44 / 30, WaterPerKg = .98 * 18 / 30, NutrientPerKg = .02, OxygenPerKg = .98 * 32 / 30;
+        public const double CarbonPerKg = .02, WaterPerKg = 1.96, NutrientPerKg = .02, OxygenPerKg = 1;
         // Game medium abstraction: baseline hydrated biomass incorporates 80%
         // organic medium and 20% water, with no net oxygen. For extra CH2O-like
         // photosynthesis the medium supplies 20% minerals; its other 80% exits

@@ -147,7 +147,7 @@ namespace Baiye.EcologyCulture
             consumers[0].capacityTag=GameTags.Any;
             bool culture=State.Stage==CultureStage.Grow||State.Stage==CultureStage.Inoculate;
             bool recentlyPaid=GameClock.Instance!=null&&GameClock.Instance.GetTime()-lastWork<=.4f;
-            atmosphere.EnableConsumption(Operational&&recentlyPaid&&!Activity.Maintaining&&culture&&Room(1)>.05&&Room(4)>0&&Room(5)>0);
+            atmosphere.EnableConsumption(Operational&&recentlyPaid&&!Activity.Maintaining&&culture&&Room(1)>4.98&&Room(4)>0&&Room(5)>0);
             Tag medium=usePollutedDirt?SimHashes.ToxicSand.CreateTag():SimHashes.SlimeMold.CreateTag();
             if(mediumDelivery.RequestedItemTag!=medium)mediumDelivery.RequestedItemTag=medium;
             // Legacy fertilizer and alternate medium count toward the same

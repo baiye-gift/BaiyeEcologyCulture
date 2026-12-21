@@ -2,7 +2,7 @@ using Mono.Cecil;
 using Mono.Cecil.Cil;
 
 // The presentation package intentionally uses the pinned Steam gameplay binary.
-// Change only the plant-page selector, without recompiling unrelated legacy gameplay.
+using Baiye.EcologyCulture.Presentation;
 if (args.Length != 2 || Path.GetFullPath(args[0]) == Path.GetFullPath(args[1]))
     throw new ArgumentException("Expected baseline DLL and separate output DLL");
 using var assembly = AssemblyDefinition.ReadAssembly(args[0]);
@@ -42,4 +42,39 @@ il.Emit(OpCodes.Brtrue_S, done);
 il.Emit(OpCodes.Pop);
 Resolve("CodexEntryGenerator:GeneratePlantEntries");
 il.Append(done);
+// The compiler inlined the recipe in both the limiting step and the debit ledger.
+var model = module.GetType("Baiye.EcologyCulture.CultureModel");
+foreach (var (name, oldValue, value) in new[] {
+    ("CarbonPerKg", .98 * 44 / 30, PhotoRecipe.Carbon),
+    ("WaterPerKg", .98 * 18 / 30, PhotoRecipe.Water),
+    ("OxygenPerKg", .98 * 32 / 30, PhotoRecipe.Oxygen)
+}) {
+    var field = model.Fields.Single(f => f.Name == name);
+    if (!Equals(field.Constant, oldValue)) throw new InvalidDataException(name);
+    field.Constant = value;
+    foreach (var method in new[]{"StepCore", "GrowthLedger"})
+        model.Methods.Single(m => m.Name == method).Body.Instructions
+            .Single(i => i.OpCode == OpCodes.Ldc_R8 && Equals(i.Operand, oldValue)).Operand = value;
+}
+// Limit collection without resizing or discarding the old 5 kg store.
+var config = module.GetType("Baiye.EcologyCulture.CultureConfig");
+var storage = config.Methods.Single(m=>m.Name==".cctor").Body.Instructions
+    .Single(i=>i.OpCode==OpCodes.Ldtoken).Operand as FieldDefinition;
+if (storage == null || BitConverter.ToSingle(storage.InitialValue,4)!=5f)
+    throw new InvalidDataException("Unexpected CO2 capacity");
+var intake = config.Methods.Single(m=>m.Name=="ConfigureBuildingTemplate").Body.Instructions
+    .Single(i=>i.OpCode==OpCodes.Stfld && i.Operand is FieldReference f &&
+        f.DeclaringType.Name=="ElementConsumer" && f.Name=="consumptionRate").Previous;
+if (!Equals(intake.Operand,.25f)) throw new InvalidDataException("Unexpected CO2 intake");
+intake.Operand=.004f;
+var process=module.GetType("Baiye.EcologyCulture.CultureProcess");
+var threshold=process.Methods.Single(m=>m.Name=="UpdateInputs").Body.Instructions
+    .Single(i=>Equals(i.Operand,.05) && i.Previous.Operand is MethodReference r &&
+        r.Name=="Room" && i.Previous.Previous.OpCode==OpCodes.Ldc_I4_1);
+threshold.Operand=5d-.02;
+var guide = module.GetType("Baiye.EcologyCulture.CultureCodex").Methods.Single(m => m.Name=="Sections");
+foreach (var (prefix, text) in new[]{("基础配方", PhotoRecipe.Chinese), ("Baseline:", PhotoRecipe.English)})
+    guide.Body.Instructions.Single(i => i.OpCode == OpCodes.Ldstr && i.Operand is string s &&
+        s.StartsWith(prefix, StringComparison.Ordinal) && s.Contains("1.437333")).Operand = text;
+
 assembly.Write(args[1], new WriterParameters { DeterministicMvid = true });

@@ -9,4 +9,5 @@
     <Reference Condition="Exists('$(CecilPath)')" Include="Mono.Cecil" HintPath="$(CecilPath)" />
     <PackageReference Condition="!Exists('$(CecilPath)')" Include="Mono.Cecil" Version="0.11.6" />
   </ItemGroup>
+  <ItemGroup><Compile Include="../../presentation/PhotoRecipe.cs" /></ItemGroup>
 </Project>

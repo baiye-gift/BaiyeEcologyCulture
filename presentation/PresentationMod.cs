@@ -9,7 +9,7 @@ namespace Baiye.EcologyCulture.Presentation
         public override void OnLoad(Harmony harmony)
         {
             base.OnLoad(harmony);
-            Debug.Log("[BaiyeEcologyCulture] F presentation 0.1.14 loaded; compatible plant encyclopedia selector.");
+            Debug.Log("[BaiyeEcologyCulture] F presentation 0.1.15 loaded; compatible plant encyclopedia selector.");
         }
     }
 
