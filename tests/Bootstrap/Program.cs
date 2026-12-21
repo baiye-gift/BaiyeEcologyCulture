@@ -64,7 +64,7 @@ foreach(bool zh in new[]{true,false}){
     Check(panel.Contains("2 g/s")&&panel.Contains("196 g/s")&&panel.Contains("100 g/s")&&panel.Contains(zh?"1 名复制人":"1 dupe"),"Panel values");
 }
 string Rate(double v) => (string)AccessTools.Method(recipe,"Rate").Invoke(null,new object[]{v});
-Check(Rate(0)=="0 g/s" && Rate(1)=="1 kg/s" && Rate(.000002).StartsWith("＜"),"Rate precision");
+Check(Rate(0)=="0 g/s" && Rate(1)=="1 kg/s" && Rate(.000002)=="2 mg/s" && Rate(1e-10).StartsWith("＜"),"Rate precision");
 Console.WriteLine("PASS packaged photosynthesis, resource limits, brine, bilingual guide and panel");
 var species = original.GetType("Baiye.EcologyCulture.CultureSpeciesPages", true);
 var target = (MethodInfo)AccessTools.Method(species,"TargetMethod").Invoke(null,null);

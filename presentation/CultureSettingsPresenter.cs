@@ -86,7 +86,7 @@ namespace Baiye.EcologyCulture.Presentation
             var p=target;bool zh=T("中","en")=="中";
             var model=SettingsViewModel.Create(p.State.Switching,p.Inactive,p.NeedsChange,zh,CultureIds.Species(p.State.Species),CultureIds.Species(p.SelectedSpecies),Stage(p));
             current.SetText(CultureIds.Species(p.State.Species));
-            string summary=model.Status+" · "+T("健康 ","Health ")+p.State.Health.ToString("P0")+" · "+(p.State.LiveKg>=1 ? p.State.LiveKg.ToString("0.##")+" kg" : (p.State.LiveKg*1000).ToString("0.##")+" g");
+            string summary=model.Status+" · "+T("健康 ","Health ")+p.State.Health.ToString("P0")+" · "+BaiyeUnits.Mass(p.State.LiveKg);
             if(BlockField?.GetValue(p) is CultureBlock block && block!=CultureBlock.None)
                 summary+="\n"+p.ProblemDetail();
             status.SetText(summary);

@@ -7,7 +7,7 @@ namespace Baiye.EcologyCulture.Presentation
             value > 0 && value < .005 ? "＜0.01" : value.ToString("0.##");
 
         internal static string Rate(double kg) =>
-            kg >= 1 ? Number(kg) + " kg/s" : Number(kg * 1000) + " g/s";
+            BaiyeUnits.Rate(kg);
 
         // The process records oxygen actually committed in the last completed window.
         // All bonus reagents scale with the same gain, including water in salt water.

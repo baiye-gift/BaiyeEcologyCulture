@@ -16,8 +16,8 @@ namespace Baiye.EcologyCulture.Presentation
         {
             double total=System.Math.Max(0,mass);
             double edible=total*System.Math.Min(1,System.Math.Max(0,edibleRatio));
-            return zh?$"旧株 {total:0.##} kg · 预计成品 {edible:0.##} kg，残渣 {total-edible:0.##} kg\n不留样 · 清洗 30 秒（仓内需 0.6 kg 水）\n接种需要水和菌泥或污染土"
-                :$"Old culture {total:0.##} kg · est. food {edible:0.##} kg, residue {total-edible:0.##} kg\nNo sample retained · 30 s wash (0.6 kg stored water)\nInoculation requires water and slime or polluted dirt";
+            return zh?$"旧株 {BaiyeUnits.Mass(total)} · 预计成品 {BaiyeUnits.Mass(edible)}，残渣 {BaiyeUnits.Mass(total-edible)}\n不留样 · 清洗 30 秒（仓内需 600 g 水）\n接种需要水和菌泥或污染土"
+                :$"Old culture {BaiyeUnits.Mass(total)} · est. food {BaiyeUnits.Mass(edible)}, residue {BaiyeUnits.Mass(total-edible)}\nNo sample retained · 30 s wash (600 g stored water)\nInoculation requires water and slime or polluted dirt";
         }
         public static SettingsViewState Create(bool switching,bool inactive,bool needsChange,bool chinese,string current,string target,string stage)
         {

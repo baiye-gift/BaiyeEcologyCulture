@@ -1,5 +1,11 @@
 # 版本记录
 
+## 0.1.16 · 数值显示优化
+
+优化培养进度、库存、换种预估、光合速率及食品百科的单位。微量产出可显示为 mg/s。
+本次仅更改显示，原有生产、消耗和结算规则保持不变。
+涉及 BaiyeUnits.cs、CultureSettingsPresenter.cs, PhotoRecipe.cs, PresentationMod.cs, SettingsViewModel.cs, CultureCodex.cs, CultureItems.cs, CultureProcess.cs, Program.cs。游戏内布局待实机确认。
+
 ## 0.1.15｜额外光合与供氧显示
 
 - 每增产 1 kg 生物量消耗 20 g 二氧化碳、1.96 kg 水和 20 g 矿物养分，产生 1 kg 氧气。额外光合耗水量增加，基础培养保持不变。

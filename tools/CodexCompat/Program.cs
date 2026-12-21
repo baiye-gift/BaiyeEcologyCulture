@@ -3,8 +3,8 @@ using Mono.Cecil.Cil;
 
 // The presentation package intentionally uses the pinned Steam gameplay binary.
 using Baiye.EcologyCulture.Presentation;
-if (args.Length != 2 || Path.GetFullPath(args[0]) == Path.GetFullPath(args[1]))
-    throw new ArgumentException("Expected baseline DLL and separate output DLL");
+if (args.Length != 3 || Path.GetFullPath(args[0]) == Path.GetFullPath(args[1]))
+    throw new ArgumentException("Expected baseline, output and presentation DLLs");
 using var assembly = AssemblyDefinition.ReadAssembly(args[0]);
 var module = assembly.MainModule;
 var patch = module.GetType("Baiye.EcologyCulture.CultureSpeciesPages");
@@ -76,5 +76,66 @@ var guide = module.GetType("Baiye.EcologyCulture.CultureCodex").Methods.Single(m
 foreach (var (prefix, text) in new[]{("基础配方", PhotoRecipe.Chinese), ("Baseline:", PhotoRecipe.English)})
     guide.Body.Instructions.Single(i => i.OpCode == OpCodes.Ldstr && i.Operand is string s &&
         s.StartsWith(prefix, StringComparison.Ordinal) && s.Contains("1.437333")).Operand = text;
+
+// Embed the same pure formatter into the pinned assembly. This avoids a
+// dependency cycle between the gameplay and presentation assemblies.
+using var ui = AssemblyDefinition.ReadAssembly(args[2], new ReaderParameters { ReadingMode = ReadingMode.Deferred });
+var units = ui.MainModule.GetType("BaiyeUnits");
+_ = units.Methods.SelectMany(m => m.Body.Instructions).ToArray();
+foreach (var method in units.Methods)
+{
+    method.ReturnType = module.TypeSystem.String;
+    method.Parameters.Single().ParameterType = module.TypeSystem.Double;
+    foreach (var local in method.Body.Variables)
+        local.VariableType = module.ImportReference(local.VariableType);
+    foreach (var instruction in method.Body.Instructions)
+        if (instruction.Operand is MethodReference call && call.DeclaringType != units)
+            instruction.Operand = module.ImportReference(call);
+}
+ui.MainModule.Types.Remove(units);
+units.BaseType = module.TypeSystem.Object;
+module.Types.Add(units);
+var formatMass = units.Methods.Single(m => m.Name == "Mass");
+var formatRate = units.Methods.Single(m => m.Name == "Rate");
+foreach (var (name, expected) in new[]{("Progress",3),("Inventory",8),("ProblemDetail",1),("<OnSpawn>b__64_2",3)})
+{
+    var method = process.Methods.Single(m => m.Name==name);
+    var body = method.Body.GetILProcessor();
+    int changed = 0;
+    foreach (var i in method.Body.Instructions.Where(i=>i.OpCode==OpCodes.Ldstr).ToArray())
+    {
+        var text = (string)i.Operand;
+        if (text=="0.0" && name=="Progress") { i.Operand="0.#"; continue; }
+        bool rate = text=="0.0" && name=="<OnSpawn>b__64_2";
+        if (text=="0.00" || rate)
+        {
+            var call=i.Next;
+            if (call.Operand is not MethodReference fmt || fmt.Name!="ToString" ||
+                fmt.DeclaringType.Name is not ("Single" or "Double"))
+                throw new InvalidDataException(name);
+            // The existing stack holds a managed ref for value-type ToString.
+            bool single=fmt.DeclaringType.Name=="Single";
+            i.OpCode=single?OpCodes.Ldind_R4:OpCodes.Ldind_R8;
+            i.Operand=null;
+            if(single) body.InsertBefore(call,body.Create(OpCodes.Conv_R8));
+            if(rate)
+            {
+                var scale=i.Previous.Previous.Previous.Previous;
+                if(!Equals(scale.Operand,1000d)) throw new InvalidDataException("Expected g/s conversion");
+                scale.Operand=1d; // Rate takes kg/s
+            }
+            call.Operand=rate?formatRate:formatMass;
+            changed++;
+        }
+        else if (text.StartsWith(" kg",StringComparison.Ordinal) && text!=" kg · ") i.Operand=text.Substring(3);
+        else if (text==" g/s") i.Operand="";
+    }
+    if(changed!=expected) throw new InvalidDataException(name+" display count: "+changed);
+}
+foreach (var type in new[]{"CultureCodex","CultureIds","CultureItemCodex","CultureProcess","CultureMod"})
+foreach (var method in module.GetType("Baiye.EcologyCulture."+type).Methods.Where(m=>m.HasBody))
+foreach (var i in method.Body.Instructions.Where(i=>i.OpCode==OpCodes.Ldstr))
+    i.Operand=System.Text.RegularExpressions.Regex.Replace((string)i.Operand,@"(?<![\d.])0\.(25|5|6) kg",
+        match=>match.Groups[1].Value switch {"25"=>"250 g","5"=>"500 g",_=>"600 g"});
 
 assembly.Write(args[1], new WriterParameters { DeterministicMvid = true });

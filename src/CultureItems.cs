@@ -37,25 +37,25 @@ namespace Baiye.EcologyCulture
         public static string FoodDescription(int n)=>Text(new[]{
             "培养仓自动采收螺旋藻所得的可食藻泥。可直接食用，或与水制粥、与冰霜小麦制饼，并用于燃气灶的藻卷与豆腐。应及时取走冷藏。",
             "培养仓自动采收盐生藻所得的可食藻叶。可直接食用、电动烤炉烤成脆片，或用于燃气灶的藻卷与豆腐。盐与不可食残渣另行收集。",
-            "食物压制器把 1 kg 螺旋藻泥与 0.5 kg 水制成 1.5 kg 藻泥粥。含水增加重量，配方总热量为 4000 千卡；冷藏保存。",
-            "电动烤炉把 1 kg 螺旋藻泥与 0.25 kg 冰霜小麦制成 1.25 kg 藻麦饼，整批 4100 千卡；冷藏保存。",
+            "食物压制器把 1 kg 螺旋藻泥与 500 g 水制成 1.5 kg 藻泥粥。含水增加重量，配方总热量为 4000 千卡；冷藏保存。",
+            "电动烤炉把 1 kg 螺旋藻泥与 250 g 冰霜小麦制成 1.25 kg 藻麦饼，整批 4100 千卡；冷藏保存。",
             "电动烤炉把 1 kg 盐生藻叶烤成 1 kg 盐藻脆片，整批 2000 千卡，品质高于生藻叶；仍需冷藏。",
-            "燃气灶将 1 kg 煎蘑菇、0.5 kg 盐生藻叶与 0.25 kg 螺旋藻泥制成 1.75 kg 菌菇藻卷，整批 4800 千卡；冷藏保存。",
-            "燃气灶将 1 kg 豆腐、0.5 kg 螺旋藻泥与 0.25 kg 盐生藻叶制成 1.75 kg 藻酱豆腐，整批 6100 千卡；冷藏保存。",
-            "食物压制器把 0.5 kg 螺旋藻泥、0.5 kg 盐生藻叶与 0.5 kg 水混成 1.5 kg 双藻糊，整批 3000 千卡、品质 0。沿用原料平均温度，冷藏保存。",
-            "电动烤炉把 1 kg 盐生藻叶与 0.25 kg 冰霜小麦制成 1.25 kg 盐藻麦饼，整批 2100 千卡、品质 2。小麦热量为模组玩法预算，冷藏保存。",
-            "燃气灶把 1 kg 煎蘑菇、0.5 kg 螺旋藻泥与 0.5 kg 盐生藻叶制成 2 kg 双藻菌菇煲，整批 5800 千卡、品质 3；冷藏保存。"
+            "燃气灶将 1 kg 煎蘑菇、500 g 盐生藻叶与 250 g 螺旋藻泥制成 1.75 kg 菌菇藻卷，整批 4800 千卡；冷藏保存。",
+            "燃气灶将 1 kg 豆腐、500 g 螺旋藻泥与 250 g 盐生藻叶制成 1.75 kg 藻酱豆腐，整批 6100 千卡；冷藏保存。",
+            "食物压制器把 500 g 螺旋藻泥、500 g 盐生藻叶与 500 g 水混成 1.5 kg 双藻糊，整批 3000 千卡、品质 0。沿用原料平均温度，冷藏保存。",
+            "电动烤炉把 1 kg 盐生藻叶与 250 g 冰霜小麦制成 1.25 kg 盐藻麦饼，整批 2100 千卡、品质 2。小麦热量为模组玩法预算，冷藏保存。",
+            "燃气灶把 1 kg 煎蘑菇、500 g 螺旋藻泥与 500 g 盐生藻叶制成 2 kg 双藻菌菇煲，整批 5800 千卡、品质 3；冷藏保存。"
         }[n],new[]{
             "Edible spirulina harvest. Eat directly or use in porridge, wheat cakes, wraps and tofu. Remove promptly and refrigerate.",
             "Edible saline-algae harvest. Eat directly, grill into chips or use in wraps and tofu. Salt and inedible residue are separate products.",
-            "Musher recipe: 1 kg spirulina paste + 0.5 kg water yields 1.5 kg porridge, 4000 kcal per batch. Refrigerate.",
-            "Grill recipe: 1 kg spirulina paste + 0.25 kg sleet wheat yields 1.25 kg cakes, 4100 kcal per batch. Refrigerate.",
+            "Musher recipe: 1 kg spirulina paste + 500 g water yields 1.5 kg porridge, 4000 kcal per batch. Refrigerate.",
+            "Grill recipe: 1 kg spirulina paste + 250 g sleet wheat yields 1.25 kg cakes, 4100 kcal per batch. Refrigerate.",
             "Grill recipe: 1 kg saline leaves yields 1 kg chips, 2000 kcal per batch with improved quality. Refrigerate.",
-            "Gas range: 1 kg fried mushroom + 0.5 kg saline leaves + 0.25 kg spirulina paste yields 1.75 kg wraps, 4800 kcal per batch. Refrigerate.",
-            "Gas range: 1 kg tofu + 0.5 kg spirulina paste + 0.25 kg saline leaves yields 1.75 kg algae tofu, 6100 kcal per batch. Refrigerate.",
-            "Musher: 0.5 kg paste + 0.5 kg leaves + 0.5 kg water yields 1.5 kg mixed mash, 3000 kcal, quality 0. Inherits average ingredient temperature. Refrigerate.",
-            "Grill: 1 kg leaves + 0.25 kg sleet wheat yields 1.25 kg saline cakes, 2100 kcal, quality 2. Wheat calories are a mod gameplay budget. Refrigerate.",
-            "Gas range: 1 kg fried mushroom + 0.5 kg paste + 0.5 kg leaves yields 2 kg mixed stew, 5800 kcal, quality 3. Refrigerate."
+            "Gas range: 1 kg fried mushroom + 500 g saline leaves + 250 g spirulina paste yields 1.75 kg wraps, 4800 kcal per batch. Refrigerate.",
+            "Gas range: 1 kg tofu + 500 g spirulina paste + 250 g saline leaves yields 1.75 kg algae tofu, 6100 kcal per batch. Refrigerate.",
+            "Musher: 500 g paste + 500 g leaves + 500 g water yields 1.5 kg mixed mash, 3000 kcal, quality 0. Inherits average ingredient temperature. Refrigerate.",
+            "Grill: 1 kg leaves + 250 g sleet wheat yields 1.25 kg saline cakes, 2100 kcal, quality 2. Wheat calories are a mod gameplay budget. Refrigerate.",
+            "Gas range: 1 kg fried mushroom + 500 g paste + 500 g leaves yields 2 kg mixed stew, 5800 kcal, quality 3. Refrigerate."
         }[n]);
     }
 

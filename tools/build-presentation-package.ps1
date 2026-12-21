@@ -14,7 +14,7 @@ $taskPackage=Join-Path $taskRoot 'dist/BaiyeEcologyCulture'
 New-Item -ItemType Directory -Path $taskPackage -Force | Out-Null
 $taskFiles=@('mod.yaml','mod_info.yaml','README.md','CHANGELOG.md')
 foreach($taskFile in $taskFiles){Copy-Item -LiteralPath (Join-Path $taskRoot $taskFile) -Destination (Join-Path $taskPackage $taskFile) -Force}
-& $DotNet run --project (Join-Path $taskRoot 'tools/CodexCompat') -c Release -- $taskBaseline (Join-Path $taskPackage 'BaiyeEcologyCulture.dll')
+& $DotNet run --project (Join-Path $taskRoot 'tools/CodexCompat') -c Release -- $taskBaseline (Join-Path $taskPackage 'BaiyeEcologyCulture.dll') (Join-Path $taskRoot 'bin/Release/netstandard2.1/BaiyeEcologyCulture.Presentation.dll')
 if($LASTEXITCODE -ne 0){throw 'Codex compatibility build failed'}
 Copy-Item -LiteralPath (Join-Path $taskRoot 'bin/Release/netstandard2.1/BaiyeEcologyCulture.Presentation.dll') -Destination $taskPackage -Force
 $previewSrc = if(Test-Path -LiteralPath (Join-Path $taskRoot 'preview.png')){(Join-Path $taskRoot 'preview.png')}else{(Join-Path $taskRoot 'art/source/baiye_culture_f/ui_0.png')}
@@ -35,7 +35,7 @@ $taskActual=@(Get-ChildItem -LiteralPath $taskPackage -Recurse -File | ForEach-O
 if(Compare-Object ($taskExpected|Sort-Object) ($taskActual|Sort-Object)){throw 'Package contains missing or unapproved files'}
 if($taskActual.Count -ne 37){throw "Expected 37 package files, got $($taskActual.Count)"}
 $taskVersion=((Get-Content -LiteralPath (Join-Path $taskPackage 'mod_info.yaml')|Where-Object{$_ -match '^version:'}) -replace '^version:\s*','').Trim()
-if($taskVersion -ne '0.1.15'){throw 'Wrong presentation package version'}
+if($taskVersion -ne '0.1.16'){throw 'Wrong presentation package version'}
 $managedForTest=if($GameManaged){$GameManaged}else{'D:\Steam\steamapps\common\OxygenNotIncluded\OxygenNotIncluded_Data\Managed'}
 & $DotNet run --project (Join-Path $taskRoot 'tests/Bootstrap') -c Release "-p:GameManaged=$managedForTest" -- $taskRoot $managedForTest
 if($LASTEXITCODE -ne 0){throw 'Packaged DLL patch validation failed'}
