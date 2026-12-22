@@ -45,3 +45,7 @@
 `art/preview/culture-f-*.png/gif` 使用固定示例库存，是原生资源的离线组合，**不是游戏截图**。Unity/Moono 的真实界面布局、图层遮挡和存档内触发需要实机检查；不把托管检查或离线预览当作实机验收。
 
 完整 0.1.7 操作与历史记录保留在源码的 `baseline/steam-0.1.7/README-original.md` 和 `CHANGELOG-original.md`。
+
+## 许可
+
+白楪（baiye-gift）的原创内容采用 [MIT + NO CLAUDE License（MITNC-1.0）](LICENSE) 源码可用许可。再分发和衍生作品须保留第 2 条对 Anthropic 等主体的授权限制。游戏资源及第三方内容沿用各自的许可条款。
