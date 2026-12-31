@@ -13,9 +13,9 @@ namespace Baiye.EcologyCulture.Presentation
     {
         private sealed class Option : IListableOption
         {
-            public readonly int Value;private readonly string name;
+            public readonly int Value;private readonly string name; public Func<string> Dynamic;
             public Option(int value,string label){Value=value;name=label;}
-            public string GetProperName()=>name;
+            public string GetProperName()=>Dynamic?.Invoke()??name;
         }
         private sealed class ButtonView
         { public GameObject Root;public KButton Button;public LocText Label;public ToolTip Tip; }
@@ -28,10 +28,11 @@ namespace Baiye.EcologyCulture.Presentation
         private LocText current,status,hint,photo;
         private static readonly System.Reflection.FieldInfo AverageOxygen =
             HarmonyLib.AccessTools.Field(typeof(CultureProcess),"averageOxygen");
-        private double lastOxygen = double.NaN;
-        private bool lastChinese;
+
+
         private DropDown policy,species;
-        private ButtonView action;
+        private ButtonView action,connect,cancel;
+        private bool confirmPipe;
         private readonly List<DropDown> dropdowns=new List<DropDown>();
         private readonly List<GameObject> popups=new List<GameObject>();
         private readonly List<TextStyleSetting> styles=new List<TextStyleSetting>();
@@ -72,17 +73,24 @@ namespace Baiye.EcologyCulture.Presentation
             status=Label(content,"",-1,12,true);
             var rule=Node("Divider",content,typeof(Image),typeof(LayoutElement));rule.GetComponent<Image>().color=new Color(.68f,.69f,.70f,.7f);rule.GetComponent<Image>().raycastTarget=false;
             Height(rule,1);
-            policy=Selector(T("培养策略","Strategy"),Enum.GetValues(typeof(CulturePolicy)).Cast<CulturePolicy>().Select(v=>new Option((int)v,CultureProcess.PolicyName(v))),v=>target.SelectPolicy((CulturePolicy)v));
+            policy=Selector(T("培养策略","Strategy"),new[]{CulturePolicy.Oxygen,CulturePolicy.Food}.Select(v=>new Option((int)v,CultureProcess.PolicyName(v)){Dynamic=()=>(target==null?CultureProcess.PolicyName(v):target.Strategy(v))+(v==CulturePolicy.Oxygen?" 240 W":" 120 W")}),v=>target.SelectPolicy((CulturePolicy)v));
             species=Selector(T("培养藻类","Species"),Enum.GetValues(typeof(CultureSpecies)).Cast<CultureSpecies>().Select(v=>new Option((int)v,CultureIds.Species(v))),v=>target.SelectSpecies((CultureSpecies)v));
             hint=Label(content,"",-1,12,true);
             action=Button(content,()=>{
                 if(!target.State.Switching && (target.NeedsChange || target.Inactive))target.ChangeCulture();
             });
+            cancel=Button(content,()=>target.CancelQueue());
+            cancel.Label.SetText(T("撤销待执行操作","Cancel pending change"));
+            connect=Button(content,()=>{
+                if(confirmPipe) {target.AcceptPipe();confirmPipe=false;}
+                else confirmPipe=true;
+            });
+            connect.Tip?.SetSimpleTooltip(T("接入会改变管网流向并停止环境吸气。再次点击确认。","May redirect gas flow and stop ambient intake. Click again to confirm."));
             photo=Label(content,"",-1,13);
         }
         public void Refresh(CultureProcess process)
         {
-            if(!Ready)return;if(process!=target){CloseDropdowns();lastLayout=null;host.GetComponent<ScrollRect>().verticalNormalizedPosition=1f;}target=process;if(target==null)return;
+            if(!Ready)return;if(process!=target){confirmPipe=false;CloseDropdowns();lastLayout=null;host.GetComponent<ScrollRect>().verticalNormalizedPosition=1f;}target=process;if(target==null)return;
             var p=target;bool zh=T("中","en")=="中";
             var model=SettingsViewModel.Create(p.State.Switching,p.Inactive,p.NeedsChange,zh,CultureIds.Species(p.State.Species),CultureIds.Species(p.SelectedSpecies),Stage(p));
             current.SetText(CultureIds.Species(p.State.Species));
@@ -90,14 +98,19 @@ namespace Baiye.EcologyCulture.Presentation
             if(BlockField?.GetValue(p) is CultureBlock block && block!=CultureBlock.None)
                 summary+="\n"+p.ProblemDetail();
             status.SetText(summary);
-            policy.selectedLabel.SetText(CultureProcess.PolicyName(p.State.Policy)+"  ▼");
+            cancel.Root.SetActive(p.Queued);
+            connect.Root.SetActive(p.Isolated);
+            if(!p.Isolated)confirmPipe=false;
+            connect.Label.SetText(confirmPipe?T("确认改变管路流向？","Confirm rerouting?"):T("接入现有气管","Use existing pipe"));
+            policy.openButton.isInteractable=!p.State.Switching;
+            policy.selectedLabel.SetText(p.Strategy(p.State.Policy)+"  ▼");
             species.selectedLabel.SetText(CultureIds.Species(p.SelectedSpecies)+"  ▼");
             species.openButton.isInteractable=model.SpeciesEnabled;
             if(!model.SpeciesEnabled)species.Close();
             action.Root.SetActive(model.ShowAction);action.Button.isInteractable=model.ActionEnabled;
             action.Label.SetText(model.ActionCaption);
             action.Tip?.SetSimpleTooltip(T("回收真实旧培养物、过滤与 30 秒循环清洗，再接种所选藻类。","Recover actual old biomass, filter and wash for 30 seconds, then inoculate the selected species."));
-            string help=model.Hint;
+            string help=p.Queued?T("采收完成后执行排队操作。","Change after pending harvests."):model.Hint;
             if(model.ShowAction){
                 double ratio=p.State.Stage==CultureStage.Grow && !p.Inactive
                     ? CultureModel.EdibleFraction(p.State.Species,p.State.Trait)*p.State.Health : 0;
@@ -107,13 +120,9 @@ namespace Baiye.EcologyCulture.Presentation
             }
             hint.SetText(help);
             double oxygen=(double)AverageOxygen.GetValue(p);
-            if(oxygen!=lastOxygen || zh!=lastChinese){
-                lastOxygen=oxygen;
-                lastChinese=zh;
-                photo.SetText(PhotoRecipe.Summary(oxygen,zh));
-                lastLayout=null;
-            }
-            string layout=summary+"|"+help+"|"+model.ShowAction;
+            string detail=p.Dashboard()+"\n"+PhotoRecipe.Summary(oxygen,zh);
+            string layout=summary+"|"+help+"|"+model.ShowAction+"|"+detail+"|"+p.Queued+p.Isolated;
+            if(layout!=lastLayout)photo.SetText(detail);
             if(host.gameObject.activeInHierarchy && (lastLayout!=layout || lastScreenHeight!=Screen.height)){
                 lastLayout=layout;lastScreenHeight=Screen.height;Resize();
             }
@@ -127,7 +136,7 @@ namespace Baiye.EcologyCulture.Presentation
                 case CultureStage.Recover:case CultureStage.SaveSample:return T("阶段：回收旧培养物","Stage: recovering old culture");
                 case CultureStage.Drain:return T("阶段：仓内过滤","Stage: filtering");
                 case CultureStage.Clean:return SettingsViewModel.WashRemaining(p.State.Seconds,T("中","en")=="中");
-                default:return p.State.Policy==CulturePolicy.Preserve||p.Activity.Maintaining?T("阶段：保种","Stage: preserving"):T("阶段：培养","Stage: cultivation");
+                default:return p.Standby?T("自动待机","Standby"):T("阶段：培养","Stage: cultivation");
             }
         }
         private DropDown Selector(string label,IEnumerable<Option> options,System.Action<int> selected)

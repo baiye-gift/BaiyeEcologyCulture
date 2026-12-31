@@ -1,9 +1,6 @@
 param([string]$GameManaged,[string]$InstallTo,[string]$DotNet='dotnet')
 $ErrorActionPreference='Stop'
 $taskRoot=Split-Path -Parent $PSScriptRoot
-$taskManifest=Get-Content -LiteralPath (Join-Path $taskRoot 'baseline/steam-0.1.7/manifest.json') -Raw | ConvertFrom-Json
-$taskBaseline=Join-Path $taskRoot 'baseline/steam-0.1.7/BaiyeEcologyCulture.dll'
-if((Get-FileHash -LiteralPath $taskBaseline -Algorithm SHA256).Hash.ToLowerInvariant() -ne $taskManifest.dllSha256){throw 'Steam gameplay baseline hash mismatch'}
 $taskArgs=@('build',(Join-Path $taskRoot 'EcologyCulture.csproj'),'-c','Release','-v:q','-clp:ErrorsOnly')
 if($GameManaged){$taskArgs+="-p:GameManaged=$GameManaged"}
 & $DotNet @taskArgs
@@ -14,8 +11,7 @@ $taskPackage=Join-Path $taskRoot 'dist/BaiyeEcologyCulture'
 New-Item -ItemType Directory -Path $taskPackage -Force | Out-Null
 $taskFiles=@('mod.yaml','mod_info.yaml','README.md','CHANGELOG.md')
 foreach($taskFile in $taskFiles){Copy-Item -LiteralPath (Join-Path $taskRoot $taskFile) -Destination (Join-Path $taskPackage $taskFile) -Force}
-& $DotNet run --project (Join-Path $taskRoot 'tools/CodexCompat') -c Release -- $taskBaseline (Join-Path $taskPackage 'BaiyeEcologyCulture.dll') (Join-Path $taskRoot 'bin/Release/netstandard2.1/BaiyeEcologyCulture.Presentation.dll')
-if($LASTEXITCODE -ne 0){throw 'Codex compatibility build failed'}
+Copy-Item -LiteralPath (Join-Path $taskRoot 'gameplay/bin/Release/netstandard2.1/BaiyeEcologyCulture.dll') -Destination $taskPackage -Force
 Copy-Item -LiteralPath (Join-Path $taskRoot 'bin/Release/netstandard2.1/BaiyeEcologyCulture.Presentation.dll') -Destination $taskPackage -Force
 $previewSrc = if(Test-Path -LiteralPath (Join-Path $taskRoot 'preview.png')){(Join-Path $taskRoot 'preview.png')}else{(Join-Path $taskRoot 'art/source/baiye_culture_f/ui_0.png')}
 Copy-Item -LiteralPath $previewSrc -Destination (Join-Path $taskPackage 'preview.png') -Force
@@ -33,12 +29,16 @@ foreach($taskDir in Get-ChildItem -LiteralPath (Join-Path $taskRoot 'anim/assets
 $taskPrefix=$taskPackage.TrimEnd('\','/')+[IO.Path]::DirectorySeparatorChar
 $taskActual=@(Get-ChildItem -LiteralPath $taskPackage -Recurse -File | ForEach-Object {$_.FullName.Substring($taskPrefix.Length).Replace('\','/')})
 if(Compare-Object ($taskExpected|Sort-Object) ($taskActual|Sort-Object)){throw 'Package contains missing or unapproved files'}
-if($taskActual.Count -ne 37){throw "Expected 37 package files, got $($taskActual.Count)"}
+if($taskActual.Count -ne 40){throw "Expected 40 package files, got $($taskActual.Count)"}
 $taskVersion=((Get-Content -LiteralPath (Join-Path $taskPackage 'mod_info.yaml')|Where-Object{$_ -match '^version:'}) -replace '^version:\s*','').Trim()
-if($taskVersion -ne '0.1.16'){throw 'Wrong presentation package version'}
+if($taskVersion -ne '0.2.1'){throw 'Wrong presentation package version'}
 $managedForTest=if($GameManaged){$GameManaged}else{'D:\Steam\steamapps\common\OxygenNotIncluded\OxygenNotIncluded_Data\Managed'}
 & $DotNet run --project (Join-Path $taskRoot 'tests/Bootstrap') -c Release "-p:GameManaged=$managedForTest" -- $taskRoot $managedForTest
 if($LASTEXITCODE -ne 0){throw 'Packaged DLL patch validation failed'}
+foreach ($suite in 'NativeContract','NativeCodex','Presentation') {
+    & $DotNet run --project (Join-Path $taskRoot "tests/$suite") -c Release "-p:GameManaged=$managedForTest" -- $managedForTest
+    if($LASTEXITCODE -ne 0){throw "$suite failed"}
+}
 $taskZip=Join-Path $taskRoot "dist/BaiyeEcologyCulture-$taskVersion.zip"
 Compress-Archive -LiteralPath $taskPackage -DestinationPath $taskZip -Force
 $taskZipHash=(Get-FileHash -LiteralPath $taskZip -Algorithm SHA256).Hash.ToLowerInvariant()

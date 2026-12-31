@@ -73,7 +73,7 @@ Check(target != null && target.ReturnType == result.ParameterType && target.GetP
     "Incompatible species encyclopedia target");
 Console.WriteLine("Plant encyclopedia -> " + target.DeclaringType.FullName + "." + target.Name);
 var gameplay = original.GetTypes().Where(t=>t.GetCustomAttributes<HarmonyPatch>().Any()).ToArray();
-Check(gameplay.Length == 9, "Unexpected gameplay patch count");
+Check(gameplay.Length == 14, "Unexpected gameplay patch count");
 foreach (var type in gameplay.Where(t=>t!=species)){
     var info = type.GetCustomAttributes<HarmonyPatch>().First().info;
     Check(AccessTools.Method(info.declaringType,info.methodName,info.argumentTypes)!=null,"Missing gameplay patch: "+type.Name);
@@ -108,6 +108,9 @@ if (Environment.GetEnvironmentVariable("BAIYE_HARVEST_SMOKE")=="1") {
         foreach (var b in bindings.Where(x=>x.Patch.info.declaringType.Name=="CultureOutput"))
             host.CreateClassProcessor(b.Type).Patch();
         Check(host.GetPatchedMethods().Count()==2,"Harvest patches not installed");
+        foreach(var type in gameplay.Where(t=>t.Name is "CultureWaterFilter" or "CultureIntakeFrame" or "SugarCommit" or "SugarCapacity"))
+            host.CreateClassProcessor(type).Patch();
+        Check(host.GetPatchedMethods().Count()==6,"intake and sugar guards not installed");
         var ready = presentation.GetType("Baiye.EcologyCulture.Presentation.CalorieBatch",true).GetMethod("ReadyKg",BindingFlags.Static|BindingFlags.NonPublic);
         foreach(float density in new[]{4000f,2000f})
             Check((float)ready.Invoke(null,new object[]{3257f/density,density})==3250f/density,"packaged food batch");

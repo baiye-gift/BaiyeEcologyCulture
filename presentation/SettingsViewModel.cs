@@ -30,7 +30,7 @@ namespace Baiye.EcologyCulture.Presentation
             else if(needsChange)
                 state.Hint=(chinese?"待切换：":"Pending: ")+current+" → "+target+(chinese?"\n回收 → 清洗 → 重新接种":"\nRecover → Wash → Inoculate");
             else
-                state.Hint=chinese?"策略立即生效；选择其他藻类后可执行换种。":"Strategy applies immediately. Choose another species to prepare a change.";
+                state.Hint=chinese?"有待收批次时先采收，再切换。":"Pending harvests finish before switching.";
             return state;
         }
     }

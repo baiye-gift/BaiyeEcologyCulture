@@ -52,8 +52,8 @@ static class Program
             {
                 var e=append(Entry(id),true);var en=append(Entry(id),false);
                 Check(e.contentContainers.Count==en.contentContainers.Count&&!Body(en).Contains("基础有机培养"),"missing English sections");
-                var b=Body(e);Check(b.Contains("(-1,0)")&&b.Contains("实际")&&b.Contains("库存"),"missing operation explanation");
-                if(id==CultureIds.Building)Check(b.Contains("净输出为零")&&b.Contains("960 W")&&b.Contains("1800")&&b.Contains("氧缓存满只暂停"),"missing cultivation contract");
+                var b=Body(e);Check(b.Contains("(-1,0)")&&b.Contains("实际")&&b.Contains("待机"),"missing operation explanation");
+                if(id==CultureIds.Building)Check(b.Contains("240 W")&&b.Contains("30 W")&&b.Contains("制糖")&&b.Contains("(-1,2)")&&b.Contains("氧堵仅暂停"),"missing cultivation contract");
             });
         }
         Test("unknown or null entries are untouched",()=>
